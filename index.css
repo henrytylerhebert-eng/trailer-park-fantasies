@@ -171,10 +171,10 @@
    ========================================================================== */
 .audio-tape-deck {
   position: fixed;
-  bottom: 20px;
+  top: 20px;
   left: 20px;
   width: 320px;
-  z-index: 100;
+  z-index: 1000;
   overflow: hidden;
 }
 
@@ -684,8 +684,36 @@ img.cover-img {
 }
 
 .control-btn:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   PAGE TURN ANIMATION STYLES
+   ========================================================================== */
+.book-viewer {
+  perspective: 2000px; /* Gives the 3D effect depth */
+}
+
+.book-page-container {
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease-in-out;
+  transform-origin: left center;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.book-page-container.flipped {
+  transform: rotateY(-180deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Ensure the main container can stack absolute pages */
+.reader-content {
+  position: relative;
+  min-height: 80vh;
 }
 
 .page-indicator {
@@ -1534,23 +1562,57 @@ img.cover-img {
 }
 
 /* Dynamic Directional transitions helper rules */
-::view-transition-group(root) {
-  animation-duration: 0.35s;
-  animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+.book-sheet {
+  view-transition-name: book-page;
 }
 
-@keyframes slide-to-left { to { transform: translateX(-100%); } }
-@keyframes slide-from-right { from { transform: translateX(100%); } }
-@keyframes slide-to-right { to { transform: translateX(100%); } }
-@keyframes slide-from-left { from { transform: translateX(-100%); } }
+::view-transition-group(book-page) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+  transform-style: preserve-3d;
+  perspective: 2000px;
+}
 
-html:active-view-transition-type(forward)::view-transition-old(root) { animation-name: slide-to-left; }
-html:active-view-transition-type(forward)::view-transition-new(root) { animation-name: slide-from-right; }
-html:active-view-transition-type(backward)::view-transition-old(root) { animation-name: slide-to-right; }
-html:active-view-transition-type(backward)::view-transition-new(root) { animation-name: slide-from-left; }
+@keyframes flip-out { 
+  from { transform: perspective(2000px) rotateY(0deg); opacity: 1; }
+  to { transform: perspective(2000px) rotateY(-90deg); opacity: 0; }
+}
+@keyframes flip-in { 
+  from { transform: perspective(2000px) rotateY(90deg); opacity: 0; }
+  to { transform: perspective(2000px) rotateY(0deg); opacity: 1; }
+}
+@keyframes flip-out-back { 
+  from { transform: perspective(2000px) rotateY(0deg); opacity: 1; }
+  to { transform: perspective(2000px) rotateY(90deg); opacity: 0; }
+}
+@keyframes flip-in-back { 
+  from { transform: perspective(2000px) rotateY(-90deg); opacity: 0; }
+  to { transform: perspective(2000px) rotateY(0deg); opacity: 1; }
+}
+
+html:active-view-transition-type(forward)::view-transition-old(book-page) { 
+  animation-name: flip-out; 
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+html:active-view-transition-type(forward)::view-transition-new(book-page) { 
+  animation-name: flip-in; 
+  transform-origin: right center;
+  backface-visibility: hidden;
+}
+html:active-view-transition-type(backward)::view-transition-old(book-page) { 
+  animation-name: flip-out-back; 
+  transform-origin: right center;
+  backface-visibility: hidden;
+}
+html:active-view-transition-type(backward)::view-transition-new(book-page) { 
+  animation-name: flip-in-back; 
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(root) {
+  ::view-transition-group(book-page) {
     animation: none !important;
   }
 }

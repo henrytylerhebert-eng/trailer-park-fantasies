@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clues: "Crooked truck parked across two spots blocking sightlines; one garden gnome missing from a row leaving a fresh dark divot; thick tabbed complaint binder on the table; bleach/lemon smell at the doorframe.",
       misdirection: "First theory: 'Bobby owed everybody money and skipped town.'",
       cliffhanger: "Brooke opens the complaint binder, goes still: 'This isn't noise. It's a man trying to be believed.'",
-      status: "locked"
+      status: "unlocked"
     },
     2: {
       title: "Ch. 2 — False Leads",
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clues: "Contradictory receipt timestamp; missing tab in the binder (a page was removed).",
       misdirection: "Dale's trail-cam points at a drifter (red herring).",
       cliffhanger: "The removed page's tab heading is still legible: a parish lot-line filing.",
-      status: "locked"
+      status: "unlocked"
     },
     3: {
       title: "Ch. 3 — Trailer Tricks",
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clues: "Staged trailer layout; object found under trailer matches the land filing.",
       misdirection: "Suspicion swings toward Tammy or Dale.",
       cliffhanger: "The removed page referenced a specific lot line — and it isn't Bobby's lot.",
-      status: "locked"
+      status: "unlocked"
     },
     4: {
       title: "Ch. 4 — Bayou Secrets",
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clues: "Survey markers; shell company consolidating lots.",
       misdirection: "Looks like a generic real estate developer; human target hidden.",
       cliffhanger: "One of Bobby's parish complaints named a specific name.",
-      status: "locked"
+      status: "unlocked"
     },
     5: {
       title: "Ch. 5 — Confrontation",
@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clues: "Confirmation that one complaint was quietly buried or acted on.",
       misdirection: "The stonewaller seems like the main architect (too clean).",
       cliffhanger: "An anonymous warning is delivered: 'Drop it. Some graves shouldn't be opened.'",
-      status: "locked"
+      status: "unlocked"
     },
     6: {
       title: "Ch. 6 — The Blueprint",
@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clues: "The plat map / blueprint itself.",
       misdirection: "Bobby skipped town over money.",
       cliffhanger: "Bobby didn't skip town. The scheme rests on an old parish death — an old coroner case.",
-      status: "locked"
+      status: "unlocked"
     },
     7: {
       title: "Ch. 7 — Lot Lines",
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clues: "An old death ruled accidental that was actually a homicide.",
       misdirection: "McMurrary looks like the main mastermind.",
       cliffhanger: "The old coroner file quietly ties back to Miss Rena Hebert.",
-      status: "locked"
+      status: "unlocked"
     },
     8: {
       title: "Ch. 8 — Inside Job",
@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clues: "Crystal's paperwork puts her at a transaction where she claimed she wasn't.",
       misdirection: "A sympathetic ally looks compromised.",
       cliffhanger: "Brooke works out exactly where the missing garden gnome's contents point.",
-      status: "locked"
+      status: "unlocked"
     },
     9: {
       title: "Ch. 9 — High Stakes",
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clues: "The gnome marker location is located.",
       misdirection: "The pressure makes Brooke back down.",
       cliffhanger: "They recover the gnome's hidden contents.",
-      status: "locked"
+      status: "unlocked"
     },
     10: {
       title: "Ch. 10 — Double-Cross",
@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clues: "Hard evidence linking the land grab to the coroner case and a present player.",
       misdirection: "Trusted ally was the killer (actually protecting).",
       cliffhanger: "The evidence implicates someone the reader didn't want it to.",
-      status: "locked"
+      status: "unlocked"
     },
     11: {
       title: "Ch. 11 — The Trial",
@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clues: "Documented case becomes undeniable on its face.",
       misdirection: "DA immediately files charges.",
       cliffhanger: "A procedural twist threatens to bury the evidence and close the Cove.",
-      status: "locked"
+      status: "unlocked"
     },
     12: {
       title: "Ch. 12 — Night of the Fireflies",
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clues: "Physical confirmation of what happened the night of the crawfish boil.",
       misdirection: "Bobby's location is compromised.",
       cliffhanger: "The adversary makes a desperate, final, escalating move.",
-      status: "locked"
+      status: "unlocked"
     },
     13: {
       title: "Ch. 13 — Flashbacks & Revelations",
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clues: "The full truth of the old death.",
       misdirection: "Larry is the main Season One architect.",
       cliffhanger: "Rena: 'I knew this would come back. I just prayed it wouldn't come through you.' One last piece is needed.",
-      status: "locked"
+      status: "unlocked"
     },
     14: {
       title: "Ch. 14 — Treasure Hunt & Lineage",
@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clues: "Complete chain of custody; the record is airtight.",
       misdirection: "The evidence cache was destroyed.",
       cliffhanger: "The final confrontation with the mastermind is set.",
-      status: "locked"
+      status: "unlocked"
     },
     15: {
       title: "Ch. 15 — Coup & Resolution",
@@ -160,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clues: "The corrected record is placed on the books.",
       misdirection: "All corruption in Louisiana is resolved.",
       cliffhanger: "A name on the consolidated plat doesn't fit — season two hook.",
-      status: "locked"
+      status: "unlocked"
     }
   };
 
@@ -555,6 +555,15 @@ document.addEventListener('DOMContentLoaded', () => {
       })
       .then(mdText => {
         parseManuscript(mdText, chapterNum);
+        
+        // Sync music with the chapter's vibe (alternating tracks based on chapter)
+        currentTrackIdx = chapterNum % 2 === 0 ? 1 : 0;
+        if (audioPlayer && isPlaying) {
+          audioPlayer.src = soundtrackList[currentTrackIdx].src;
+          audioPlayer.play();
+          document.getElementById('current-track-title').textContent = soundtrackList[currentTrackIdx].title;
+        }
+
         renderPage();
         updateControls();
       })
@@ -644,6 +653,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Convert MD to HTML
       let html = "";
+      
+      // Weave in character/scene art
+      const globalPageNum = (chIdx - 1) * 10 + pNum;
+      const artNum = String(globalPageNum).padStart(3, '0');
+      html += `<img src="page_art/page_${artNum}.png" onerror="this.style.display='none'" class="page-art" alt="Scene Illustration">`;
+
       if (artText) {
         html += `
           <div class="panel-art-direction">
